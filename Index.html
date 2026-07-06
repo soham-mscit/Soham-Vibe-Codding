@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soham Prajapati - Web Dev Internship Report</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        space: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f5f3ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            900: '#312e81',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1e1b4b;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #4f46e5;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #6366f1;
+        }
+        .active-tab {
+            border-bottom: 2px solid #6366f1;
+            color: #6366f1;
+        }
+    </style>
+</head>
+<body class="bg-[#0b0f19] text-gray-200 font-sans min-h-screen selection:bg-brand-500 selection:text-white">
+
+    <!-- Header Navigation -->
+    <nav class="sticky top-0 z-50 backdrop-blur-md bg-[#0b0f19]/80 border-b border-gray-800/60 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Logo -->
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 to-pink-500 flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-brand-500/20">
+                        S
+                    </div>
+                    <div>
+                        <span class="font-space font-bold text-lg text-white block tracking-wide">SOHAM PRAJAPATI</span>
+                        <span class="text-xs text-brand-500 font-medium tracking-wider uppercase">BCA Semester VI</span>
+                    </div>
+                </div>
+
+                <!-- Desktop Nav Links -->
+                <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+                    <a href="#overview" class="hover:text-brand-500 transition-colors">Overview</a>
+                    <a href="#about" class="hover:text-brand-500 transition-colors">College & Company</a>
+                    <a href="#outcomes" class="hover:text-brand-500 transition-colors">21-Day Progress</a>
+                    <a href="#widgets" class="hover:text-brand-500 transition-colors">Interactive Demos</a>
+                    <a href="#conclusion" class="hover:text-brand-500 transition-colors">Conclusion</a>
+                </div>
+
+                <!-- Contact/Feedback Button -->
+                <div class="hidden md:flex items-center">
+                    <a href="#feedback" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-semibold text-sm transition-all duration-200 shadow-lg shadow-brand-500/25">
+                        Give Feedback
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg text-gray-400 hover:text-white hover:bg-gray-800 focus:outline-none">
+                    <i class="fa-solid fa-bars text-xl" id="menu-icon"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Nav Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-[#0e1322] border-b border-gray-800 px-4 pt-2 pb-6 space-y-3">
+            <a href="#overview" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-base font-medium text-gray-300 hover:bg-gray-800/50 hover:text-white">Overview</a>
+            <a href="#about" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-base font-medium text-gray-300 hover:bg-gray-800/50 hover:text-white">College & Company</a>
+            <a href="#outcomes" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-base font-medium text-gray-300 hover:bg-gray-800/50 hover:text-white">21-Day Progress</a>
+            <a href="#widgets" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-base font-medium text-gray-300 hover:bg-gray-800/50 hover:text-white">Interactive Demos</a>
+            <a href="#conclusion" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-base font-medium text-gray-300 hover:bg-gray-800/50 hover:text-white">Conclusion</a>
+            <a href="#feedback" onclick="toggleMobileMenu()" class="block text-center w-full mt-4 px-4 py-3 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-bold text-sm shadow-md">
+                Give Feedback
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden pt-12 pb-20 sm:pb-28">
+        <!-- Radial Gradient Lights -->
+        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[350px] sm:w-[600px] h-[350px] sm:h-[600px] bg-brand-600/10 rounded-full blur-[80px] pointer-events-none"></div>
+        <div class="absolute top-1/2 right-10 w-[200px] h-[200px] bg-pink-500/10 rounded-full blur-[80px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-4xl mx-auto">
+                <!-- Under NEP Badge -->
+                <span class="inline-flex items-center px-4 py-1.5 rounded-full text-xs font-semibold bg-brand-500/10 text-brand-400 border border-brand-500/20 mb-6 uppercase tracking-wider">
+                    <i class="fa-solid fa-graduation-cap mr-2"></i> NEP 2020 Internship Report
+                </span>
+                
+                <!-- Main Title -->
+                <h1 class="text-4xl sm:text-6xl font-space font-extrabold tracking-tight text-white mb-6 leading-tight">
+                    Professional <span class="bg-gradient-to-r from-brand-400 via-pink-400 to-indigo-400 bg-clip-text text-transparent">Web Development</span> Internship Journey
+                </h1>
+                
+                <!-- Subtitle -->
+                <p class="text-base sm:text-xl text-gray-400 mb-8 max-w-2xl mx-auto leading-relaxed">
+                    A comprehensive report highlighting the 21 days of rigorous practical learning at <span class="text-white font-semibold">Ultron Technologies</span> under the guidance of SPCAM.
+                </p>
+
+                <!-- Actions / Badges -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="#outcomes" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-white hover:bg-gray-100 text-[#0b0f19] font-bold text-base transition-all duration-200 flex items-center justify-center gap-2 shadow-xl shadow-white/5">
+                        View Progress <i class="fa-solid fa-arrow-down text-sm"></i>
+                    </a>
+                    <a href="#widgets" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gray-800/80 hover:bg-gray-800 text-gray-200 border border-gray-700/60 font-semibold text-base transition-all duration-200 flex items-center justify-center gap-2">
+                        Try Live Demos <i class="fa-solid fa-laptop-code text-sm"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Essential Info Badges -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-20">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 p-6 rounded-3xl bg-gray-900/50 border border-gray-800/60 backdrop-blur-sm">
+            <div class="p-4 border-r border-gray-800 last:border-0 col-span-1">
+                <p class="text-xs text-gray-500 uppercase tracking-wider font-semibold mb-1">Intern Name</p>
+                <p class="text-sm sm:text-base font-bold text-white">Soham Prajapati</p>
+            </div>
+            <div class="p-4 border-r border-gray-800 last:border-0 col-span-1">
+                <p class="text-xs text-gray-500 uppercase tracking-wider font-semibold mb-1">Guided By</p>
+                <p class="text-sm sm:text-base font-bold text-brand-400">Sakshi Bhawsar</p>
+            </div>
+            <div class="p-4 sm:border-r border-gray-800 last:border-0 col-span-1">
+                <p class="text-xs text-gray-500 uppercase tracking-wider font-semibold mb-1">Company</p>
+                <p class="text-sm sm:text-base font-bold text-white">Ultron Technologies</p>
+            </div>
+            <div class="p-4 last:border-0 col-span-1">
+                <p class="text-xs text-gray-500 uppercase tracking-wider font-semibold mb-1">Duration</p>
+                <p class="text-sm sm:text-base font-bold text-pink-400">03/11/2025 to 26/11/2025</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section: Overview -->
+    <section id="overview" class="py-16 border-t border-gray-800/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Details / Table of Contents -->
+                <div class="lg:col-span-5 space-y-6">
+                    <span class="text-xs font-bold text-brand-500 uppercase tracking-widest block">Executive Summary</span>
+                    <h2 class="text-3xl sm:text-4xl font-space font-bold text-white">Report Index & Preface</h2>
+                    <p class="text-gray-400 leading-relaxed">
+                        Under the New Education Policy (NEP) 2020, practical industrial training is designed to bridge the gap between classroom theory and real-world industrial environments.
+                    </p>
+                    
+                    <!-- Table of Content (Beautiful list) -->
+                    <div class="space-y-3 pt-4">
+                        <h4 class="text-sm font-semibold text-gray-300 uppercase tracking-wider">Report Structure</h4>
+                        <div class="space-y-2 text-sm text-gray-400">
+                            <div class="flex items-center gap-3 p-3 rounded-lg bg-gray-900/30 hover:bg-gray-900/60 border border-gray-800/40 transition-all">
+                                <span class="w-6 h-6 rounded-md bg-brand-500/10 text-brand-400 flex items-center justify-center font-bold text-xs">1</span>
+                                <span>Internship Completion Certificates (Company & College)</span>
+                            </div>
+                            <div class="flex items-center gap-3 p-3 rounded-lg bg-gray-900/30 hover:bg-gray-900/60 border border-gray-800/40 transition-all">
+                                <span class="w-6 h-6 rounded-md bg-brand-500/10 text-brand-400 flex items-center justify-center font-bold text-xs">2</span>
+                                <span>Declaration & Acknowledgements</span>
+                            </div>
+                            <div class="flex items-center gap-3 p-3 rounded-lg bg-gray-900/30 hover:bg-gray-900/60 border border-gray-800/40 transition-all">
+                                <span class="w-6 h-6 rounded-md bg-brand-500/10 text-brand-400 flex items-center justify-center font-bold text-xs">3</span>
+                                <span>Core Tech Intro & Objectives</span>
+                            </div>
+                            <div class="flex items-center gap-3 p-3 rounded-lg bg-gray-900/30 hover:bg-gray-900/60 border border-gray-800/40 transition-all">
+                                <span class="w-6 h-6 rounded-md bg-brand-500/10 text-brand-400 flex items-center justify-center font-bold text-xs">4</span>
+                                <span>Day-wise Practical Outcomes</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Cards -->
+                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <!-- Preface Card -->
+                    <div class="p-6 rounded-2xl bg-gray-900/40 border border-gray-800/60 hover:border-gray-700/60 transition-all duration-300">
+                        <div class="w-12 h-12 rounded-xl bg-brand-500/10 text-brand-400 flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-book-open"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">Preface</h3>
+                        <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">
+                            Practical knowledge strengthens our conceptual grip on technology. This internship gave Soham an exceptional sandbox to learn business workflows, interface design, and deployment.
+                        </p>
+                    </div>
+
+                    <!-- Declaration Card -->
+                    <div class="p-6 rounded-2xl bg-gray-900/40 border border-gray-800/60 hover:border-gray-700/60 transition-all duration-300">
+                        <div class="w-12 h-12 rounded-xl bg-pink-500/10 text-pink-400 flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-file-signature"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">Declaration</h3>
+                        <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">
+                            Soham Dayalbhai Prajapati solemnly declares that this internship report is a representation of original web development assignments completed entirely under guided supervision.
+                        </p>
+                    </div>
+
+                    <!-- Acknowledgement Card -->
+                    <div class="p-6 rounded-2xl bg-gray-900/40 border border-gray-800/60 hover:border-gray-700/60 transition-all duration-300 sm:col-span-2">
+                        <div class="w-12 h-12 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-hands-clasp"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">Acknowledgements</h3>
+                        <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">
+                            Heartfelt thanks to <span class="text-white font-medium">Principal Dr. Suyog Upasani</span>, HOD of BCA <span class="text-white font-medium">Dr. Mehul Patel</span>, mentor <span class="text-white font-medium">Mr. Hiren Darji</span>, IQAC Coordinator <span class="text-white font-medium">Dr. Kalpesh Gohil</span>, and Ultron Technologies CEO <span class="text-white font-medium">Sumit Chawla</span> for their collective guidance.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: College & Company Detail -->
+    <section id="about" class="py-16 bg-[#090c15]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-xs font-bold text-pink-500 uppercase tracking-widest block mb-2">Collaborative Ecosystem</span>
+                <h2 class="text-3xl sm:text-4xl font-space font-bold text-white">College Affiliation & Industry Partner</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- College Card -->
+                <div class="p-8 rounded-3xl bg-gray-900/30 border border-gray-800/50 relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-brand-500/5 rounded-full blur-2xl group-hover:bg-brand-500/10 transition-all duration-500"></div>
+                    <div class="flex items-start gap-4">
+                        <div class="p-4 rounded-2xl bg-brand-500/10 text-brand-400 text-2xl">
+                            <i class="fa-solid fa-school"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs text-brand-400 font-bold uppercase tracking-wider block mb-1">Academic Partner</span>
+                            <h3 class="text-xl sm:text-2xl font-bold text-white mb-3">Sardar Patel College of Administration & Management</h3>
+                            <p class="text-sm text-gray-400 mb-4 leading-relaxed">
+                                Affiliated with Sardar Patel University (Vallabh Vidyanagar). Known for producing competent, industry-ready professionals under progressive frameworks like NEP 2020.
+                            </p>
+                            <div class="flex items-center gap-2 text-xs text-gray-500 font-medium">
+                                <i class="fa-solid fa-location-dot"></i> Spec Campus, Bakrol, Anand
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Company Card -->
+                <div class="p-8 rounded-3xl bg-gray-900/30 border border-gray-800/50 relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-pink-500/5 rounded-full blur-2xl group-hover:bg-pink-500/10 transition-all duration-500"></div>
+                    <div class="flex items-start gap-4">
+                        <div class="p-4 rounded-2xl bg-pink-500/10 text-pink-400 text-2xl">
+                            <i class="fa-solid fa-building"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs text-pink-400 font-bold uppercase tracking-wider block mb-1">Industrial Host</span>
+                            <h3 class="text-xl sm:text-2xl font-bold text-white mb-3">Ultron Technologies</h3>
+                            <p class="text-sm text-gray-400 mb-4 leading-relaxed">
+                                A cutting-edge IT development firm specializing in interactive frontends, scalable server integrations, and responsive client layouts.
+                            </p>
+                            <div class="flex items-center gap-2 text-xs text-gray-500 font-medium">
+                                <i class="fa-solid fa-user-tie"></i> Sumit Chawla (Founder & CEO)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technologies Highlights -->
+    <section class="py-12 bg-[#0b0f19]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="text-xs font-semibold text-gray-500 uppercase tracking-widest mb-6">Expertise Developed in Technologies</p>
+            <div class="flex flex-wrap justify-center gap-4 sm:gap-8">
+                <span class="px-5 py-2.5 rounded-xl bg-gray-900/80 border border-gray-800 text-sm font-medium hover:border-orange-500/30 transition-all flex items-center gap-2">
+                    <i class="fa-brands fa-html5 text-orange-500 text-base"></i> HTML5
+                </span>
+                <span class="px-5 py-2.5 rounded-xl bg-gray-900/80 border border-gray-800 text-sm font-medium hover:border-blue-500/30 transition-all flex items-center gap-2">
+                    <i class="fa-brands fa-css3-alt text-blue-500 text-base"></i> CSS3
+                </span>
+                <span class="px-5 py-2.5 rounded-xl bg-gray-900/80 border border-gray-800 text-sm font-medium hover:border-yellow-500/30 transition-all flex items-center gap-2">
+                    <i class="fa-brands fa-square-js text-yellow-500 text-base"></i> JavaScript
+                </span>
+                <span class="px-5 py-2.5 rounded-xl bg-gray-900/80 border border-gray-800 text-sm font-medium hover:border-purple-500/30 transition-all flex items-center gap-2">
+                    <i class="fa-brands fa-bootstrap text-purple-500 text-base"></i> Bootstrap
+                </span>
+                <span class="px-5 py-2.5 rounded-xl bg-gray-900/80 border border-gray-800 text-sm font-medium hover:border-cyan-500/30 transition-all flex items-center gap-2">
+                    <i class="fa-brands fa-react text-cyan-400 text-base"></i> React.js
+                </span>
+                <span class="px-5 py-2.5 rounded-xl bg-gray-900/80 border border-gray-800 text-sm font-medium hover:border-green-500/30 transition-all flex items-center gap-2">
+                    <i class="fa-brands fa-node-js text-green-500 text-base"></i> Node.js
+                </span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: 21-Day Progress Timeline -->
+    <section id="outcomes" class="py-16 sm:py-24 bg-[#080c14] border-t border-gray-800/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-xs font-bold text-brand-500 uppercase tracking-widest block mb-2">Practical Logs</span>
+                <h2 class="text-3xl sm:text-4xl font-space font-bold text-white">Day-by-Day Learning Log Book</h2>
+                <p class="text-sm sm:text-base text-gray-400 mt-2">Explore individual outcomes and core assignments completed across the 21 days.</p>
+            </div>
+
+            <!-- Modern Interactive Timeline Search/Filter -->
+            <div class="mb-10 flex flex-wrap items-center justify-between gap-4">
+                <div class="flex items-center gap-2 bg-gray-900/80 border border-gray-800 rounded-xl px-3 py-1.5 w-full sm:w-80">
+                    <i class="fa-solid fa-magnifying-glass text-gray-500 text-sm"></i>
+                    <input type="text" id="day-search" placeholder="Search day or project name..." onkeyup="filterDays()" class="bg-transparent border-none text-sm text-white focus:outline-none focus:ring-0 w-full placeholder-gray-600">
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="text-xs text-gray-500">Filter tags:</span>
+                    <button onclick="filterTags('all')" class="day-filter-btn px-3 py-1.5 rounded-lg bg-brand-600 text-xs font-medium text-white transition-all">All</button>
+                    <button onclick="filterTags('HTML')" class="day-filter-btn px-3 py-1.5 rounded-lg bg-gray-900 border border-gray-800 text-xs font-medium text-gray-400 hover:text-white transition-all">HTML/CSS</button>
+                    <button onclick="filterTags('JS')" class="day-filter-btn px-3 py-1.5 rounded-lg bg-gray-900 border border-gray-800 text-xs font-medium text-gray-400 hover:text-white transition-all">JavaScript</button>
+                    <button onclick="filterTags('React')" class="day-filter-btn px-3 py-1.5 rounded-lg bg-gray-900 border border-gray-800 text-xs font-medium text-gray-400 hover:text-white transition-all">React/Node</button>
+                </div>
+            </div>
+
+            <!-- Timeline Stack -->
+            <div class="space-y-6" id="timeline-container">
+                
+                <!-- Day 1 -->
+                <div class="day-card p-6 sm:p-8 rounded-2xl bg-gray-900/20 border border-gray-800/80 hover:border-gray-700/80 transition-all duration-300" data-tech="HTML">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
+                        <div class="flex items-center gap-3">
+                            <span class="px-3 py-1 rounded-lg bg-brand-500/10 text-brand-400 font-bold text-xs">Day 01</span>
+                            <span class="text-xs text-gray-500">03/11/2025 (Monday)</span>
+                        </div>
+                        <span class="self-start sm:self-auto px-2.5 py-1 rounded-full text-xs font-medium bg-orange-500/10 text-orange-400 border border-orange-500/20">HTML & CSS</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">My Skill Showcase Page</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed mb-4">
+                        Designed a skill bars display page inside VS Code. Developed with HTML5 for core document structure and structured CSS styling to represent skills levels in colored gradient status lines.
+                    </p>
+                </div>
+
+                <!-- Day 2 -->
+                <div class="day-card p-6 sm:p-8 rounded-2xl bg-gray-900/20 border border-gray-800/80 hover:border-gray-700/80 transition-all duration-300" data-tech="HTML">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
+                        <div class="flex items-center gap-3">
+                            <span class="px-3 py-1 rounded-lg bg-brand-500/10 text-brand-400 font-bold text-xs">Day 02</span>
+                            <span class="text-xs text-gray-500">04/11/2025 (Tuesday)</span>
+                        </div>
+                        <span class="self-start sm:self-auto px-2.5 py-1 rounded-full text-xs font-medium bg-orange-500/10 text-orange-400 border border-orange-500/20">HTML & CSS</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Basic Todo App & List UI</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed mb-4">
+                        Modeled two styles of basic To-Do applications. Practiced crafting input fields, action elements, lists with dynamic trash indicators, and clean paddings.
+                    </p>
+                </div>
+
+                <!-- Day 3 -->
+                <div class="day-card p-6 sm:p-8 rounded-2xl bg-gray-900/20 border border-gray-800/80 hover:border-gray-700/80 transition-all duration-300" data-tech="React">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
+                        <div class="flex items-center gap-3">
+                            <span class="px-3 py-1 rounded-lg bg-brand-500/10 text-brand-400 font-bold text-xs">Day 03</span>
+                            <span class="text-xs text-gray-500">05/11/2025 (Wednesday)</span>
+                        </div>
+                        <span class="self-start sm:self-auto px-2.5 py-1 rounded-full text-xs font-medium bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">ReactJS Installation</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Node.js and Vite Initializer</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed mb-4">
+                        Installed Node.js server. Initiated a React architecture inside CMD terminal using modern bundler via <code>npm create vite@latest</code>. Set up Vite dev servers on port 5173.
+                    </p>
+                </div>
+
+                <!-- Day 4 -->
+                <div class="day-card p-6 sm:p-8 rounded-2xl bg-gray-900/20 border border-gray-800/80 hover:border-gray-700/80 transition-all duration-300" data-tech="JS">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
+                        <div class="flex items-center gap-3">
+                            <span class="px-3 py-1 rounded-lg bg-brand-500/10 text-brand-400 font-bold text-xs">Day 04</span>
+                            <span class="text-xs text-gray-500">06/11/2025 (Thursday)</span>
+                        </div>
+                        <span class="self-start sm:self-auto px-2.5 py-1 rounded-full text-xs font-medium bg-yellow-500/10 text-yellow-400 border border-yellow-500/20">JavaScript</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Quote Card Designer</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed mb-4">
+                        Engineered a quote rendering wrapper featuring a responsive content container with bright background contrast, dynamic authors display, and modern buttons logic.
+                    </p>
+                </div>
+
+                <!-- Day 5 -->
+                <div class="day-card p-6 sm:p-8 rounded-2xl bg-gray-900/20 border border-gray-800/80 hover:border-gray-700/80 transition-all duration-300" data-tech="JS">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
+                        <div class="flex items-center gap-3">
+                            <span class="px-3 py-1 rounded-lg bg-brand-500/10 text-brand-400 font-bold text-xs">Day 05</span>
+                            <span class="text-xs text-gray-500">07/11/2025 (Friday)</span>
+                        </div>
+                        <span class="self-start sm:self-auto px-2.5 py-1 rounded-full text-xs font-medium bg-yellow-500/10 text-yellow-400 border border-yellow-500/20">JS Engine</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Interactive College Grading Panel</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed mb-4">
+                        Formulated scoring systems capturing Physics, Chemistry, Math, English, and Computer grades. Created functions in JavaScript assessing totals, percentages, and performance bands.
+                    </p>
+                </div>
+
+                <!-- Day 6 & 12 & 18 (Combined/Summarized as Practice Days) -->
+                <div class="day-card p-6 sm:p-8 rounded-2xl bg-gray-900/20 border border-gray-800/80 hover:border-gray-700/80 transition-all duration-300" data-tech="all">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
+                        <div class="flex items-center gap-3">
+                            <span class="px-3 py-1 rounded-lg bg-gray-500/10 text-gray-400 font-bold text-xs">Day 06 / 12 / 18</span>
+                            <span class="text-xs text-gray-500">Weekend Logs</span>
+                        </div>
+                        <span class="self-start sm:self-auto px-2.5 py-1 rounded-full text-xs font-medium bg-gray-800 text-gray-400 border border-gray-700">Self-Practice</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Self-Guided Skill Practice</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed mb-4">
+                        Devoted weekends to consolidating code repositories, refactoring responsive layout styles, resolving CSS bugs on mobile, and organizing project documentation.
+                    </p>
+                </div>
+
+                <!-- Day 7 -->
+                <div class="day-card p-6 sm:p-8 rounded-2xl bg-gray-900/20 border border-gray-800/80 hover:border-gray-700/80 transition-all duration-300" data-tech="JS">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
+                        <div class="flex items-center gap-3">
+                            <span class="px-3 py-1 rounded-lg bg-brand-500/10 text-brand-400 font-bold text-xs">Day 07</span>
+                            <span class="text-xs text-gray-500">10/11/2025 (Monday)</span>
+                        </div>
+                        <span class="self-start sm:self-auto px-2.5 py-1 rounded-full text-xs font-medium bg-yellow-500/10 text-yellow-400 border border-yellow-500/20">JavaScript</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Double-Style BMI Calculators</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed mb-4">
+                        Built interactive health forms estimating body mass scales. Processed weight (kg) and height (cm) inputs, yielding styled outputs based on safe range parameters.
+                    </p>
+                </div>
+
+                <!-- Day 8 -->
+                <div class="day-card p-6 sm:p-8 rounded-2xl bg-gray-900/20 border border-gray-800/80 hover:border-gray-700/80 transition-all duration-300" data-tech="JS">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
+                        <div class="flex items-center gap-3">
+                            <span class="px-3 py-1 rounded-lg bg-brand-500/10 text-brand-400 font-bold text-xs">Day 08</span>
+                            <span class="text-xs text-gray-500">11/11/2025 (Tuesday)</span>
+                        </div>
+                        <span class="self-start sm:self-auto px-2.5 py-1 rounded-full text-xs font-medium bg-yellow-500/10 text-yellow-400 border border-yellow-500/20">JavaScript API</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Automated Digital Clock Modules</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed mb-4">
+                        Wrote interval-based JavaScript logic using <code>setInterval()</code> to poll real-time system clocks and dynamically update modern block digits containers.
+                    </p>
+                </div>
+
+                <!-- Day 9 & 10 -->
+                <div class="day-card p-6 sm:p-8 rounded-2xl bg-gray-900/20 border border-gray-800/80 hover:border-gray-700/80 transition-all duration-300" data-tech="JS">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
+                        <div class="flex items-center gap-3">
+                            <span class="px-3 py-1 rounded-lg bg-brand-500/10 text-brand-400 font-bold text-xs">Day 09-10</span>
+                            <span class="text-xs text-gray-500">12/11/2025 & 13/11/2025</span>
+                        </div>
+                        <span class="self-start sm:self-auto px-2.5 py-1 rounded-full text-xs font-medium bg-yellow-500/10 text-yellow-400 border border-yellow-500/20">Dynamic Gaming</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">The Dice Roller & VS Battle Game</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed mb-4">
+                        Created randomized numbers generators (from 1 to 6) triggering responsive state visual updates in graphical red-colored dice elements. Includes custom 2-Player turn battles.
+                    </p>
+                </div>
+
+                <!-- Day 11 -->
+                <div class="day-card p-6 sm:p-8 rounded-2xl bg-gray-900/20 border border-gray-800/80 hover:border-gray-700/80 transition-all duration-300" data-tech="JS">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
+                        <div class="flex items-center gap-3">
+                            <span class="px-3 py-1 rounded-lg bg-brand-500/10 text-brand-400 font-bold text-xs">Day 11</span>
+                            <span class="text-xs text-gray-500">14/11/2025 (Friday)</span>
+                        </div>
+                        <span class="self-start sm:self-auto px-2.5 py-1 rounded-full text-xs font-medium bg-yellow-500/10 text-yellow-400 border border-yellow-500/20">Data Parsing</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Currency Converter (USD to INR)</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed mb-4">
+                        Designed dynamic currency calculator mapping input values with standard rate exchange indices to convert USD amounts to corresponding INR scales.
+                    </p>
+                </div>
+
+                <!-- Day 13 -->
+                <div class="day-card p-6 sm:p-8 rounded-2xl bg-gray-900/20 border border-gray-800/80 hover:border-gray-700/80 transition-all duration-300" data-tech="JS">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
+                        <div class="flex items-center gap-3">
+                            <span class="px-3 py-1 rounded-lg bg-brand-500/10 text-brand-400 font-bold text-xs">Day 13</span>
+                            <span class="text-xs text-gray-500">17/11/2025 (Monday)</span>
+                        </div>
+                        <span class="self-start sm:self-auto px-2.5 py-1 rounded-full text-xs font-medium bg-yellow-500/10 text-yellow-400 border border-yellow-500/20">Game Logic</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Interactive Tic-Tac-Toe Grid</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed mb-4">
+                        Developed a 3x3 layout assessing 'X' vs 'O' click indexes. Coded checks parsing win patterns (horizontal, vertical, diagonal lines) and dynamic resets.
+                    </p>
+                </div>
+
+                <!-- Day 14 & 15 -->
+                <div class="day-card p-6 sm:p-8 rounded-2xl bg-gray-900/20 border border-gray-800/80 hover:border-gray-700/80 transition-all duration-300" data-tech="JS">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
+                        <div class="flex items-center gap-3">
+                            <span class="px-3 py-1 rounded-lg bg-brand-500/10 text-brand-400 font-bold text-xs">Day 14-15</span>
+                            <span class="text-xs text-gray-500">18/11/2025 & 19/11/2025</span>
+                        </div>
+                        <span class="self-start sm:self-auto px-2.5 py-1 rounded-full text-xs font-medium bg-yellow-500/10 text-yellow-400 border border-yellow-500/20">Data Structs</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Dynamic Quote Generator & To-Do List</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed mb-4">
+                        Combined custom local storage objects arrays to render and add custom items. Developed a To-Do board featuring robust add and delete functionalities.
+                    </p>
+                </div>
+
+                <!-- Day 16 & 17 -->
+                <div class="day-card p-6 sm:p-8 rounded-2xl bg-gray-900/20 border border-gray-800/80 hover:border-gray-700/80 transition-all duration-300" data-tech="JS">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
+                        <div class="flex items-center gap-3">
+                            <span class="px-3 py-1 rounded-lg bg-brand-500/10 text-brand-400 font-bold text-xs">Day 16-17</span>
+                            <span class="text-xs text-gray-500">20/11/2025 & 21/11/2025</span>
+                        </div>
+                        <span class="self-start sm:self-auto px-2.5 py-1 rounded-full text-xs font-medium bg-yellow-500/10 text-yellow-400 border border-yellow-500/20">DOM Events</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Word Counter & Automated Carousel Sliders</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed mb-4">
+                        Engineered text area calculators counting inputs length and characters. Followed up by developing a 5-second automatic slider showing natural assets.
+                    </p>
+                </div>
+
+                <!-- Day 19 & 20 -->
+                <div class="day-card p-6 sm:p-8 rounded-2xl bg-gray-900/20 border border-gray-800/80 hover:border-gray-700/80 transition-all duration-300" data-tech="JS">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
+                        <div class="flex items-center gap-3">
+                            <span class="px-3 py-1 rounded-lg bg-brand-500/10 text-brand-400 font-bold text-xs">Day 19-20</span>
+                            <span class="text-xs text-gray-500">24/11/2025 & 25/11/2025</span>
+                        </div>
+                        <span class="self-start sm:self-auto px-2.5 py-1 rounded-full text-xs font-medium bg-yellow-500/10 text-yellow-400 border border-yellow-500/20">Forms UI</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Modern Auth Forms, Grade Calculators, & Standard Math Tool</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed mb-4">
+                        Crafted sophisticated registration interfaces with OAuth badges. Followed up by developing clean grid layouts to calculate arithmetic operations.
+                    </p>
+                </div>
+
+                <!-- Day 21 -->
+                <div class="day-card p-6 sm:p-8 rounded-2xl bg-gray-900/20 border border-gray-800/80 hover:border-gray-700/80 transition-all duration-300" data-tech="React">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
+                        <div class="flex items-center gap-3">
+                            <span class="px-3 py-1 rounded-lg bg-brand-500/10 text-brand-400 font-bold text-xs">Day 21</span>
+                            <span class="text-xs text-gray-500">26/11/2025 (Wednesday)</span>
+                        </div>
+                        <span class="self-start sm:self-auto px-2.5 py-1 rounded-full text-xs font-medium bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">Vite React Production</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Modular React Calculator Application</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed mb-4">
+                        Packaged complete calculator states inside component logic using <code>useState()</code>. Compiled production-ready builds under the Vite compiler environment.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Interactive Widgets / Demos (LIVE TEST) -->
+    <section id="widgets" class="py-16 sm:py-24 bg-[#0b0f19]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-xs font-bold text-pink-500 uppercase tracking-widest block mb-2">Live Proofs</span>
+                <h2 class="text-3xl sm:text-4xl font-space font-bold text-white">Try Soham's Developed Micro-Apps</h2>
+                <p class="text-sm sm:text-base text-gray-400 mt-2">Interact with working prototypes built strictly utilizing native CSS, HTML, and JS modules.</p>
+            </div>
+
+            <!-- Tabs buttons -->
+            <div class="flex justify-center border-b border-gray-800 max-w-lg mx-auto mb-10 text-sm">
+                <button onclick="switchWidget('widget-clock', this)" class="widget-tab-btn flex-1 py-4 text-center font-semibold text-brand-500 active-tab transition-all">Digital Clock</button>
+                <button onclick="switchWidget('widget-bmi', this)" class="widget-tab-btn flex-1 py-4 text-center font-semibold text-gray-400 hover:text-white transition-all">BMI Calculator</button>
+                <button onclick="switchWidget('widget-counter', this)" class="widget-tab-btn flex-1 py-4 text-center font-semibold text-gray-400 hover:text-white transition-all">Word Counter</button>
+            </div>
+
+            <!-- Widget Containers -->
+            <div class="max-w-xl mx-auto bg-gray-900/50 p-6 sm:p-10 rounded-3xl border border-gray-800/80 shadow-2xl relative">
+                
+                <!-- Widget: Digital Clock -->
+                <div id="widget-clock" class="widget-panel space-y-6 text-center">
+                    <span class="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 inline-block">Real-time system tick</span>
+                    <h4 class="text-lg font-bold text-white">Dynamic Clock (setInterval)</h4>
+                    <div class="py-8 bg-black/40 rounded-2xl border border-gray-800 flex items-center justify-center gap-2">
+                        <span id="live-clock-time" class="text-4xl sm:text-5xl font-mono font-bold tracking-widest text-brand-400">00:00:00 AM</span>
+                    </div>
+                </div>
+
+                <!-- Widget: BMI Calculator -->
+                <div id="widget-bmi" class="widget-panel space-y-6 hidden">
+                    <h4 class="text-lg font-bold text-white text-center">BMI Calculator (Standard Scale)</h4>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">Weight (kg)</label>
+                            <input type="number" id="bmi-weight" placeholder="e.g. 70" class="w-full px-4 py-3 bg-black/30 border border-gray-800 rounded-xl text-white placeholder-gray-600 focus:outline-none focus:border-brand-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">Height (cm)</label>
+                            <input type="number" id="bmi-height" placeholder="e.g. 175" class="w-full px-4 py-3 bg-black/30 border border-gray-800 rounded-xl text-white placeholder-gray-600 focus:outline-none focus:border-brand-500">
+                        </div>
+                        <button onclick="calcLiveBMI()" class="w-full py-3.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-bold transition-all">Calculate BMI Value</button>
+                        
+                        <div id="bmi-result-box" class="hidden p-4 rounded-xl border bg-black/20 text-center">
+                            <p class="text-xs text-gray-500">Your Calculated BMI Index:</p>
+                            <p id="bmi-val" class="text-3xl font-extrabold text-white my-1">22.4</p>
+                            <p id="bmi-status" class="text-xs font-bold text-green-400 uppercase tracking-wider">HEALTHY RANGE</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Widget: Word Counter -->
+                <div id="widget-counter" class="widget-panel space-y-6 hidden">
+                    <h4 class="text-lg font-bold text-white text-center">Interactive Word and Character Counter</h4>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">Write / Paste your text content</label>
+                            <textarea id="counter-text" rows="5" onkeyup="countLiveWords()" placeholder="Start typing here..." class="w-full px-4 py-3 bg-black/30 border border-gray-800 rounded-xl text-white placeholder-gray-600 focus:outline-none focus:border-brand-500 resize-none"></textarea>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="p-4 bg-black/40 rounded-xl border border-gray-800 text-center">
+                                <span class="block text-xs text-gray-500 uppercase">Words</span>
+                                <span id="count-words" class="text-2xl font-bold text-white">0</span>
+                            </div>
+                            <div class="p-4 bg-black/40 rounded-xl border border-gray-800 text-center">
+                                <span class="block text-xs text-gray-500 uppercase">Characters</span>
+                                <span id="count-chars" class="text-2xl font-bold text-pink-400">0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Findings & Conclusion -->
+    <section id="conclusion" class="py-16 sm:py-24 bg-[#090c15] border-t border-gray-800/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Highlights -->
+                <div class="lg:col-span-6 space-y-6">
+                    <span class="text-xs font-bold text-brand-500 uppercase tracking-widest block">Executive Summary</span>
+                    <h2 class="text-3xl sm:text-4xl font-space font-bold text-white">Conclusion & Key Learnings</h2>
+                    <p class="text-gray-400 leading-relaxed">
+                        The 21-day Web Development Internship at <span class="text-white font-medium">Ultron Technologies</span> was an invaluable practical learning experience. This assignment allowed Soham to expand on technical, analytical, and professional facets of web architectures.
+                    </p>
+
+                    <!-- Findings Bullet Checklist -->
+                    <div class="space-y-4 pt-2">
+                        <div class="flex items-start gap-3">
+                            <div class="w-5 h-5 rounded-full bg-brand-500/15 text-brand-400 flex items-center justify-center text-xs mt-1">
+                                <i class="fa-solid fa-check"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-semibold text-white">Full-Stack Interface Principles</h4>
+                                <p class="text-xs text-gray-400 mt-0.5">Learnt dynamic layouts creation using Bootstrap component frameworks & React JSX DOMs.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-5 h-5 rounded-full bg-brand-500/15 text-brand-400 flex items-center justify-center text-xs mt-1">
+                                <i class="fa-solid fa-check"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-semibold text-white">Debugging & Responsive Engineering</h4>
+                                <p class="text-xs text-gray-400 mt-0.5">Developed custom test cycles validating cross-browser viewport adapts on iPhone, Android, and tablets.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-5 h-5 rounded-full bg-brand-500/15 text-brand-400 flex items-center justify-center text-xs mt-1">
+                                <i class="fa-solid fa-check"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-semibold text-white">Agile & Professional Conduct</h4>
+                                <p class="text-xs text-gray-400 mt-0.5">Understood deadline constraints, structured file management conventions, and clean coding methods.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Achievements Stats Grid -->
+                <div class="lg:col-span-6 grid grid-cols-2 gap-4">
+                    <div class="p-6 rounded-2xl bg-gray-900/40 border border-gray-800 text-center">
+                        <span class="block text-4xl font-bold font-space text-white mb-1">21</span>
+                        <span class="text-xs text-gray-500 uppercase tracking-wider font-semibold">Active Practice Days</span>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-gray-900/40 border border-gray-800 text-center">
+                        <span class="block text-4xl font-bold font-space text-brand-400 mb-1">15+</span>
+                        <span class="text-xs text-gray-500 uppercase tracking-wider font-semibold">Small Projects Initialized</span>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-gray-900/40 border border-gray-800 text-center">
+                        <span class="block text-4xl font-bold font-space text-pink-400 mb-1">100%</span>
+                        <span class="text-xs text-gray-500 uppercase tracking-wider font-semibold">NEP Framework Compliant</span>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-gray-900/40 border border-gray-800 text-center">
+                        <span class="block text-4xl font-bold font-space text-emerald-400 mb-1">A+</span>
+                        <span class="text-xs text-gray-500 uppercase tracking-wider font-semibold">Performance Outcome</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Feedback & Contact Form -->
+    <section id="feedback" class="py-16 sm:py-24 bg-[#0b0f19] relative overflow-hidden">
+        <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[300px] h-[300px] bg-brand-500/5 rounded-full blur-[80px] pointer-events-none"></div>
+
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="p-8 sm:p-12 rounded-3xl bg-gray-900/30 border border-gray-800/80 backdrop-blur-sm">
+                
+                <div class="text-center max-w-lg mx-auto mb-10">
+                    <span class="text-xs font-bold text-brand-400 uppercase tracking-widest block mb-2">Visitor Connection</span>
+                    <h2 class="text-3xl font-space font-bold text-white">Submit Report Feedback</h2>
+                    <p class="text-sm text-gray-400 mt-1">Soham na aa report par potano feedback submit karo (Mobile field sathe).</p>
+                </div>
+
+                <form id="feedback-form" onsubmit="handleFormSubmit(event)" class="space-y-6">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">Your Name</label>
+                            <input type="text" required id="form-name" placeholder="John Doe" class="w-full px-4 py-3 bg-black/30 border border-gray-800 rounded-xl text-white placeholder-gray-600 focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 transition-all">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">Mobile Number</label>
+                            <input type="tel" required id="form-phone" placeholder="e.g. +91 98765 43210" class="w-full px-4 py-3 bg-black/30 border border-gray-800 rounded-xl text-white placeholder-gray-600 focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 transition-all">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">Email Address</label>
+                        <input type="email" required id="form-email" placeholder="john@example.com" class="w-full px-4 py-3 bg-black/30 border border-gray-800 rounded-xl text-white placeholder-gray-600 focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 transition-all">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">Feedback Details</label>
+                        <textarea id="form-message" required rows="4" placeholder="Your thoughts about this report..." class="w-full px-4 py-3 bg-black/30 border border-gray-800 rounded-xl text-white placeholder-gray-600 focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 transition-all resize-none"></textarea>
+                    </div>
+
+                    <div class="pt-2 text-center">
+                        <button type="submit" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-bold transition-all shadow-lg shadow-brand-500/20">
+                            Submit Form Feedback
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Feedback Success Panel -->
+                <div id="feedback-success" class="hidden text-center space-y-4 p-6 bg-emerald-500/10 border border-emerald-500/20 rounded-2xl">
+                    <div class="w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xl mx-auto">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white">Thank you for your feedback!</h3>
+                    <p class="text-sm text-gray-400 max-w-sm mx-auto">Tamarो feedback safaltapurvak save thai gayo chhe.</p>
+                    <button onclick="resetFeedbackForm()" class="px-4 py-2 bg-gray-800 rounded-lg text-xs font-medium text-white hover:bg-gray-700 transition-all">Submit Another Response</button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#070910] py-12 border-t border-gray-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                
+                <!-- Brand Signature -->
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-brand-600 to-pink-500 flex items-center justify-center text-white font-bold">
+                        S
+                    </div>
+                    <span class="text-sm text-gray-500 font-medium">Soham Prajapati &copy; 2026. SPCAM Portfolio.</span>
+                </div>
+
+                <!-- Footer Links -->
+                <div class="flex flex-wrap justify-center gap-6 text-xs text-gray-500">
+                    <a href="#overview" class="hover:text-white transition-colors">Overview</a>
+                    <a href="#about" class="hover:text-white transition-colors">College & Company</a>
+                    <a href="#outcomes" class="hover:text-white transition-colors">Timeline</a>
+                    <a href="#widgets" class="hover:text-white transition-colors">Demos</a>
+                </div>
+
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script Controllers -->
+    <script>
+        // Toggle mobile drawer navigation
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('menu-icon');
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+                icon.className = "fa-solid fa-xmark text-xl";
+            } else {
+                menu.classList.add('hidden');
+                icon.className = "fa-solid fa-bars text-xl";
+            }
+        }
+
+        // Live Clock ticking
+        function runLiveClock() {
+            setInterval(() => {
+                const date = new Date();
+                let hours = date.getHours();
+                let minutes = date.getMinutes();
+                let seconds = date.getSeconds();
+                const ampm = hours >= 12 ? 'PM' : 'AM';
+                hours = hours % 12;
+                hours = hours ? hours : 12; // the hour '0' should be '12'
+                minutes = minutes < 10 ? '0' + minutes : minutes;
+                seconds = seconds < 10 ? '0' + seconds : seconds;
+                const clockString = `${hours}:${minutes}:${seconds} ${ampm}`;
+                document.getElementById('live-clock-time').textContent = clockString;
+            }, 1000);
+        }
+        runLiveClock();
+
+        // Switch Widget Tabs
+        function switchWidget(targetId, buttonEl) {
+            // Hide all widget panels
+            document.querySelectorAll('.widget-panel').forEach(panel => {
+                panel.classList.add('hidden');
+            });
+            // Show target panel
+            document.getElementById(targetId).classList.remove('hidden');
+
+            // Reset all tab button styles
+            document.querySelectorAll('.widget-tab-btn').forEach(btn => {
+                btn.className = "widget-tab-btn flex-1 py-4 text-center font-semibold text-gray-400 hover:text-white transition-all";
+            });
+            // Apply active styles to clicked button
+            buttonEl.className = "widget-tab-btn flex-1 py-4 text-center font-semibold text-brand-500 active-tab transition-all";
+        }
+
+        // Calculate Live BMI index
+        function calcLiveBMI() {
+            const w = parseFloat(document.getElementById('bmi-weight').value);
+            const h = parseFloat(document.getElementById('bmi-height').value) / 100; // to meters
+            const box = document.getElementById('bmi-result-box');
+            
+            if (isNaN(w) || isNaN(h) || w <= 0 || h <= 0) {
+                alert("Please write valid weight and height inputs.");
+                return;
+            }
+
+            const bmi = (w / (h * h)).toFixed(2);
+            document.getElementById('bmi-val').textContent = bmi;
+
+            const statusLabel = document.getElementById('bmi-status');
+            if (bmi < 18.5) {
+                statusLabel.textContent = "UNDERWEIGHT";
+                statusLabel.className = "text-xs font-bold text-yellow-400 uppercase tracking-wider";
+            } else if (bmi >= 18.5 && bmi < 24.9) {
+                statusLabel.textContent = "HEALTHY WEIGHT";
+                statusLabel.className = "text-xs font-bold text-green-400 uppercase tracking-wider";
+            } else {
+                statusLabel.textContent = "OVERWEIGHT RANGE";
+                statusLabel.className = "text-xs font-bold text-red-400 uppercase tracking-wider";
+            }
+
+            box.classList.remove('hidden');
+        }
+
+        // Count Live Words
+        function countLiveWords() {
+            const text = document.getElementById('counter-text').value;
+            const wordCount = text.trim() === "" ? 0 : text.trim().split(/\s+/).length;
+            document.getElementById('count-words').textContent = wordCount;
+            document.getElementById('count-chars').textContent = text.length;
+        }
+
+        // Search Day-wise Log Book
+        function filterDays() {
+            const query = document.getElementById('day-search').value.toLowerCase();
+            const cards = document.querySelectorAll('.day-card');
+            cards.forEach(card => {
+                const title = card.querySelector('h3').textContent.toLowerCase();
+                const text = card.querySelector('p').textContent.toLowerCase();
+                if (title.includes(query) || text.includes(query)) {
+                    card.style.display = "block";
+                } else {
+                    card.style.display = "none";
+                }
+            });
+        }
+
+        // Tag-wise day logs filtering
+        function filterTags(tag) {
+            const cards = document.querySelectorAll('.day-card');
+            // update filter buttons visual active state
+            document.querySelectorAll('.day-filter-btn').forEach(btn => {
+                if (btn.textContent.includes(tag === 'all' ? 'All' : tag === 'JS' ? 'JavaScript' : tag === 'HTML' ? 'HTML' : 'React')) {
+                    btn.className = "day-filter-btn px-3 py-1.5 rounded-lg bg-brand-600 text-xs font-medium text-white transition-all";
+                } else {
+                    btn.className = "day-filter-btn px-3 py-1.5 rounded-lg bg-gray-900 border border-gray-800 text-xs font-medium text-gray-400 hover:text-white transition-all";
+                }
+            });
+
+            cards.forEach(card => {
+                if (tag === 'all') {
+                    card.style.display = "block";
+                } else {
+                    const cardTech = card.getAttribute('data-tech');
+                    if (cardTech === tag || cardTech === 'all') {
+                        card.style.display = "block";
+                    } else {
+                        card.style.display = "none";
+                    }
+                }
+            });
+        }
+
+        // Submit Feedback
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('form-name').value;
+            const phone = document.getElementById('form-phone').value;
+            const email = document.getElementById('form-email').value;
+            const message = document.getElementById('form-message').value;
+
+            // Simple check validation
+            if (!name || !phone || !email || !message) {
+                alert("Please fill all details to continue.");
+                return;
+            }
+
+            // Hide Form, Show Success Card
+            document.getElementById('feedback-form').classList.add('hidden');
+            document.getElementById('feedback-success').classList.remove('hidden');
+        }
+
+        // Reset Feedback
+        function resetFeedbackForm() {
+            document.getElementById('feedback-form').reset();
+            document.getElementById('feedback-form').classList.remove('hidden');
+            document.getElementById('feedback-success').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
